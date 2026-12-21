@@ -2,6 +2,10 @@ import { createBrowserRouter, Navigate } from 'react-router';
 import AuthLayout from './layouts/AuthLayout';
 import RouteError from '@/components/common/RouteError';
 import AppLayout from './layouts/AppLayout';
+import ProtectedRoute from '@/features/auth/components/ProtectedRoute';
+import RegisterPage from '@/features/auth/pages/RegisterPage';
+import LoginPage from '@/features/auth/pages/LoginPage';
+import ServicesPage from '@/features/services/pages/ServicesPage';
 
 export const router = createBrowserRouter([
   // Public routes
@@ -30,7 +34,7 @@ export const router = createBrowserRouter([
         children: [
           {
             index: true,
-            Component: DashboardPage
+            element: <div>Dashboard</div>
           },
           {
             path: 'services',
