@@ -4,12 +4,13 @@ import { queryClient } from '@/lib/query-client';
 import type { AxiosInstance } from 'axios';
 
 //Url do api zalezny od srodowiska [Dev/ Prod]
-const API_URL = import.meta.env.DEV
-  ? import.meta.env.VITE_API_URL_DEV
-  : import.meta.env.API_URL_PRODUCTION;
+
+const baseURL = import.meta.env.DEV
+  ? '/api'
+  : `${import.meta.env.VITE_API_URL_PRODUCTION}/api`;
 
 export const api: AxiosInstance = axios.create({
-  baseURL: `${API_URL}/api`,
+  baseURL: `${baseURL}`,
   headers: { 'Content-Type': 'application/json' },
   timeout: 30_000
 });

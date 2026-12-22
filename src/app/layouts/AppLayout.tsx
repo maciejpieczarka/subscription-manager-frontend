@@ -1,13 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { useAuthStore } from '@/lib/auth-store';
 import { useUiStore } from '@/lib/ui-store';
-import { useQueryClient } from '@tanstack/react-query';
+import { queryClient as qc } from '@/lib/query-client';
 import { Moon, Sun } from 'lucide-react';
-import React from 'react';
 import { Link, Outlet } from 'react-router';
 
 const AppLayout = () => {
-  const qc = useQueryClient();
   const logout = useAuthStore(state => state.logout);
   const theme = useUiStore(state => state.theme);
   const setTheme = useUiStore(state => state.setTheme);

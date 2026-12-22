@@ -6,20 +6,20 @@ import ProtectedRoute from '@/features/auth/components/ProtectedRoute';
 import RegisterPage from '@/features/auth/pages/RegisterPage';
 import LoginPage from '@/features/auth/pages/LoginPage';
 import ServicesPage from '@/features/services/pages/ServicesPage';
+import GuestRoute from '@/features/auth/components/GuestRoute';
 
 export const router = createBrowserRouter([
   // Public routes
   {
-    Component: AuthLayout,
-    ErrorBoundary: RouteError,
+    Component: GuestRoute,
     children: [
       {
-        path: '/login',
-        Component: LoginPage
-      },
-      {
-        path: '/register',
-        Component: RegisterPage
+        Component: AuthLayout,
+        ErrorBoundary: RouteError,
+        children: [
+          { path: '/login', Component: LoginPage },
+          { path: '/register', Component: RegisterPage }
+        ]
       }
     ]
   },
