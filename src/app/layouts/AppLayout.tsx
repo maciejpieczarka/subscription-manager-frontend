@@ -1,19 +1,16 @@
 import { Button } from '@/components/ui/button';
-import { useAuthStore } from '@/lib/auth-store';
 import { useUiStore } from '@/lib/ui-store';
-import { queryClient as qc } from '@/lib/query-client';
 import { Moon, Sun } from 'lucide-react';
 import { Link, Outlet } from 'react-router';
+import { useLogout } from '@/features/auth/api/use-logout';
+import { useMe } from '@/features/auth/api/use-me';
 
 const AppLayout = () => {
-  const logout = useAuthStore(state => state.logout);
   const theme = useUiStore(state => state.theme);
   const setTheme = useUiStore(state => state.setTheme);
 
-  const handleLogout = () => {
-    logout();
-    qc.clear();
-  };
+  const { data: user } = useMe();
+  const handleLogout = useLogout();
 
   return (
     <div className="min-h-screen">
@@ -31,6 +28,9 @@ const AppLayout = () => {
             <Sun className="size-4 dark:hidden" />
             <Moon className="hidden size-4 dark:block" />
           </Button>
+          <span className="text-sm text-muted-foreground">
+            {user?.username}
+          </span>
           <Button variant="outline" onClick={handleLogout}>
             Wyloguj
           </Button>
