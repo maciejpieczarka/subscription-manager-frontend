@@ -7,6 +7,7 @@ import RegisterPage from '@/features/auth/pages/RegisterPage';
 import LoginPage from '@/features/auth/pages/LoginPage';
 import ServicesPage from '@/features/services/pages/ServicesPage';
 import GuestRoute from '@/features/auth/components/GuestRoute';
+import SubscriptionsPage from '@/features/subscriptions/pages/SubscriptionsPage';
 
 export const router = createBrowserRouter([
   // Public routes
@@ -34,7 +35,7 @@ export const router = createBrowserRouter([
         children: [
           {
             index: true,
-            element: <div>Dashboard</div>
+            Component: SubscriptionsPage
           },
           {
             path: 'services',
